@@ -1,0 +1,22 @@
+nb_drones: 15
+#comment
+start_hub: hub 0 0 [color=green]
+end_hub: goal 8 5 [color=brown]
+hub: roof1 3 4 [zone=restricted color=lime]
+
+hub: corridorA 4 3 [zone=priority color=green max_drones=2]
+hub: tunnelB 7 4 [zone=normal color=blue] # comment
+hub: obstacleX 5 5 [zone=blocked color=magenta]
+hub: roof2 6 6 [zone=restricted color=gold]
+
+connection: roof1-hub
+connection: hub-corridorA [max_link_capacity=2]
+
+connection: corridorA-tunnelB [max_link_capacity=2]
+connection: goal-tunnelB
+
+connection: roof2-roof1
+connection: roof2-goal
+
+
+connection: hub-goal
