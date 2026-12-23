@@ -5,9 +5,7 @@ mod state;
 
 use crate::display::*;
 use crate::map::{Hub, HubsData, Map};
-use crate::state::*;
 use crate::map_solver::MapSolver;
-use _core::hello_from_bin;
 
 fn main() {
     let map = Map {

@@ -16,7 +16,7 @@ pub fn get_simple_display() -> impl Display {
 struct SimpleConsoleDisplay {}
 
 impl Display for SimpleConsoleDisplay {
-    fn display_solution(&self, states: &[State], map: &Map) {
+    fn display_solution(&self, states: &[State], _map: &Map) {
         println!("state: {:#?}", states);
     }
 }

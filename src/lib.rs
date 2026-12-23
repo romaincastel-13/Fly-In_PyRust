@@ -94,7 +94,7 @@ mod _core {
             .unwrap();
 
         let py_hubs = map.getattr("hubs").unwrap().cast_into::<PyDict>().unwrap();
-        for (name, hub) in py_hubs.iter() {
+        for (_name, hub) in py_hubs.iter() {
             let name: String = hub.getattr("name").unwrap().extract().unwrap();
             let coord: (i32, i32) = hub.getattr("coord").unwrap().extract().unwrap();
             let max: i32 = hub.getattr("max_drones").unwrap().extract().unwrap();
