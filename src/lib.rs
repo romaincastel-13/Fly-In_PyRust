@@ -45,7 +45,7 @@ mod _core {
         let rust_map = parse_pymap(map);
 
         py.detach(move || {
-            get_default_display().display_solution(&states, &rust_map);
+            get_default_display().display_solution(states, rust_map);
         });
 
         Ok(())

@@ -1,8 +1,8 @@
-use crate::{map::Map, state::*};
+use crate::{map::Map, state::{self, *}};
 use macroquad::prelude::*;
 
 pub trait Display {
-    fn display_solution(&self, states: &[State], map: &Map);
+    fn display_solution(&self, states: Vec<State>, map: Map);
 }
 #[allow(dead_code)]
 pub fn get_default_display() -> impl Display {
@@ -16,22 +16,17 @@ pub fn get_simple_display() -> impl Display {
 struct SimpleConsoleDisplay {}
 
 impl Display for SimpleConsoleDisplay {
-    fn display_solution(&self, states: &[State], _map: &Map) {
+    fn display_solution(&self, states: Vec<State>, _map: Map) {
         println!("state: {:#?}", states);
     }
 }
 
 struct WindowedDisplay {
-    camera: Camera2D,
-    zoom: f32,
 }
 
 impl WindowedDisplay {
     fn new() -> Self {
-        Self {
-            camera: Camera2D::default(),
-            zoom: 1.0,
-        }
+        Self {}
     }
 
     // fn update(&mut self) {
@@ -54,14 +49,17 @@ impl WindowedDisplay {
 }
 
 impl Display for WindowedDisplay {
-    fn display_solution(&self, states: &[State], map: &Map) {
-        macroquad::Window::from_config(macroquad::conf::Conf::default(), async {
+    fn display_solution(&self, states: Vec<State>, map: Map) {
+
+        macroquad::Window::from_config(macroquad::conf::Conf::default(), async move {
             loop {
                 clear_background(Color::new(0.05, 0.05, 0.08, 1.0));
 
-                draw_text("Hello from Macroquad!", 20.0, 40.0, 30.0, WHITE);
+                draw_text(format!("Hello from Macroquad! {:?}", states[0]), 20.0, 40.0, 30.0, WHITE);
 
                 draw_rectangle(100.0, 100.0, 200.0, 100.0, RED);
+                draw_circle_lines(200.0, 200.0, 100.0, 50.0, GREEN);
+
 
                 if is_key_pressed(KeyCode::Escape) {
                     break;

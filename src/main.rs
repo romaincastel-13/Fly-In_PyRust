@@ -59,6 +59,6 @@ fn main() {
         ],
     };
     let solution = MapSolver::solve(&map);
-    get_default_display().display_solution(&solution, &map);
+    get_default_display().display_solution(solution, map);
             
 }

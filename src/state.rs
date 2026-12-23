@@ -11,7 +11,7 @@ pub struct State{
 impl State {
     pub fn new() -> Self {
         State {
-           drone_locations: vec![3,2],
+           drone_locations: Vec::new(),
            are_drones_restricted: Vec::new() 
         }
     }

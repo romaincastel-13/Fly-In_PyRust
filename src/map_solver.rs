@@ -8,7 +8,10 @@ impl MapSolver {
         let mut res = Vec::new();
         println!("{}", map.hubs.get(map.start_hub).unwrap().name);
         println!("{:#?}", map);
-        res.push(State::new());
+        // for testing purpose (display) : TO BE REMOVED
+        res.push(State{drone_locations: vec![0], are_drones_restricted: Vec::new()});
+        res.push(State{drone_locations: vec![1], are_drones_restricted: Vec::new()});
+        res.push(State{drone_locations: vec![3], are_drones_restricted: Vec::new()});
         res
     }
 }
