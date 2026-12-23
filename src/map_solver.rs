@@ -1,16 +1,15 @@
 use crate::display::{Display, *};
-use crate::map::{Map, State};
+use crate::map::Map;
+use crate::state::*;
 
 pub struct MapSolver {}
 
 impl MapSolver {
-    pub fn solve(map: Map, display: Option<Box<dyn Display>>) -> ()
-    {
+    pub fn solve(map: &Map) -> Vec<State> {
+        let mut res = Vec::new();
         println!("{}", map.hubs.get(map.start_hub).unwrap().name);
         println!("{:#?}", map);
-        let state = State::new();
-        if let Some(actual_display) = display {
-            actual_display.display_state(&state, None)
-        };
+        res.push(State::new());
+        res
     }
 }

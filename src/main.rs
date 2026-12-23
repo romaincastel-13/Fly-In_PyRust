@@ -1,9 +1,11 @@
 mod display;
 mod map;
 mod map_solver;
+mod state;
 
 use crate::display::*;
 use crate::map::{Hub, HubsData, Map};
+use crate::state::*;
 use crate::map_solver::MapSolver;
 use _core::hello_from_bin;
 
@@ -58,6 +60,7 @@ fn main() {
             },
         ],
     };
-
-    MapSolver::solve(map, Some(Box::new(get_simple_display())));
+    let solution = MapSolver::solve(&map);
+    get_default_display().display_solution(&solution, &map);
+            
 }

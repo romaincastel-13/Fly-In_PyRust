@@ -22,20 +22,3 @@ pub struct Map{
     pub hubs_data: HubsData,
     pub hubs: Vec<Hub>,
 }
-
-#[derive(Debug)]
-pub struct State{
-    pub drone_locations: Vec<u16>,
-    pub restrictions: Vec<bool>
-}
-
-impl State {
-    pub fn new() -> Self {
-        State {
-           drone_locations: Vec::new(),
-           restrictions: Vec::new() 
-        }
-    }
-
-}
-

@@ -1,11 +1,12 @@
-use crate::map::*;
+use crate::{map::Map, state::*};
+use macroquad::prelude::*;
 
 pub trait Display {
-    fn display_state(&self, state: &State, previous_state: Option<&State>);
+    fn display_solution(&self, states: &[State], map: &Map);
 }
 #[allow(dead_code)]
 pub fn get_default_display() -> impl Display {
-    WindowedDisplay {}
+    WindowedDisplay::new()
 }
 #[allow(dead_code)]
 pub fn get_simple_display() -> impl Display {
@@ -13,13 +14,78 @@ pub fn get_simple_display() -> impl Display {
 }
 
 struct SimpleConsoleDisplay {}
+
 impl Display for SimpleConsoleDisplay {
-    fn display_state(&self, state: &State, _previous_state: Option<&State>) {
-        println!("state: {:#?}", state);
+    fn display_solution(&self, states: &[State], map: &Map) {
+        println!("state: {:#?}", states);
     }
 }
 
-struct WindowedDisplay {}
-impl Display for WindowedDisplay {
-    fn display_state(&self, state: &State, previous_state: Option<&State>) {}
+struct WindowedDisplay {
+    camera: Camera2D,
+    zoom: f32,
 }
+
+impl WindowedDisplay {
+    fn new() -> Self {
+        Self {
+            camera: Camera2D::default(),
+            zoom: 1.0,
+        }
+    }
+
+    // fn update(&mut self) {
+    //     if is_key_pressed(KeyCode::Escape) {
+    //         std::process::exit(0);
+    //     }
+    // }
+
+    // fn draw(&self) {
+    //     clear_background(WHITE);
+
+    //     set_camera(&self.camera);
+
+    //     draw_circle(100.0, 100.0, 30.0, RED);
+
+    //     set_default_camera();
+
+    //     draw_text("Hello!", 20.0, 30.0, 30.0, RED);
+    // }
+}
+
+impl Display for WindowedDisplay {
+    fn display_solution(&self, states: &[State], map: &Map) {
+        macroquad::Window::from_config(macroquad::conf::Conf::default(), async {
+            loop {
+                clear_background(Color::new(0.05, 0.05, 0.08, 1.0));
+
+                draw_text("Hello from Macroquad!", 20.0, 40.0, 30.0, WHITE);
+
+                draw_rectangle(100.0, 100.0, 200.0, 100.0, RED);
+
+                if is_key_pressed(KeyCode::Escape) {
+                    break;
+                }
+
+                next_frame().await;
+            }
+        });
+    }
+}
+
+
+    // // miniquad
+    // struct Visualizer;
+
+    // impl EventHandler for Visualizer {
+    //     fn update(&mut self) {}
+
+    //     fn draw(&mut self) {
+    //         let mut ctx = miniquad::window::new_rendering_backend();
+
+    //         ctx.begin_default_pass(PassAction::clear_color(0.05, 0.05, 0.08, 1.0));
+
+    //         ctx.end_render_pass();
+    //         ctx.commit_frame();
+    //     }
+    // }
